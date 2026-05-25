@@ -25,6 +25,8 @@ class TopicDetailOut(BaseModel):
     description: str | None
     order_index: int | None
     estimated_difficulty: str | None
+    prerequisites: list[str] | None
+    subtopics: list[str] | None
     status: str
     contents: list[TopicContentOut]
 
@@ -38,6 +40,8 @@ class TopicSummary(BaseModel):
     description: str | None
     order_index: int | None
     estimated_difficulty: str | None
+    prerequisites: list[str] | None
+    subtopics: list[str] | None
     status: str
     content_count: int
 

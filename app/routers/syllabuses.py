@@ -56,6 +56,8 @@ async def create_syllabus(
                 description=t.get("description"),
                 order_index=t.get("order_index"),
                 estimated_difficulty=t.get("estimated_difficulty"),
+                prerequisites=t.get("prerequisites") or [],
+                subtopics=t.get("subtopics") or [],
             )
             for t in parsed_topics
         ]

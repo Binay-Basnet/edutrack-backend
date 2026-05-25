@@ -25,6 +25,8 @@ class TopicOut(BaseModel):
     description: str | None
     order_index: int | None
     estimated_difficulty: str | None
+    prerequisites: list[str] | None
+    subtopics: list[str] | None
     status: str
 
 

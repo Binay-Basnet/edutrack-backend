@@ -2,7 +2,7 @@ import uuid
 from typing import TYPE_CHECKING, List
 
 from sqlalchemy import ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin, UUIDMixin
@@ -28,6 +28,8 @@ class Topic(UUIDMixin, TimestampMixin, Base):
     estimated_difficulty: Mapped[str | None] = mapped_column(
         String(50)
     )  # beginner / intermediate / advanced
+    prerequisites: Mapped[list[str] | None] = mapped_column(ARRAY(String))
+    subtopics: Mapped[list[str] | None] = mapped_column(ARRAY(String))
     status: Mapped[str] = mapped_column(
         String(50), nullable=False, server_default="not_started"
     )  # not_started / in_progress / completed

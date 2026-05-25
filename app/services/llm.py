@@ -11,18 +11,31 @@ logger = logging.getLogger(__name__)
 # ── Syllabus parsing prompts ──────────────────────────────────────────────────
 
 _PARSE_PROMPT = """\
-You are an academic curriculum parser.
-Given the following university syllabus, extract all topics/chapters that a student
-needs to study. Return ONLY a valid JSON array, no explanation, no markdown,
-no code fences. Just raw JSON.
-Each item in the array must have exactly these fields:
+You are an expert academic curriculum parser. Your job is to extract every \
+studyable topic from a university syllabus and return structured data.
 
-"title": string — the topic or chapter name
-"description": string — 1-2 sentence description of what this topic covers
-"order_index": integer — suggested study order starting from 1
-"estimated_difficulty": string — one of: "beginner", "intermediate", "advanced"
+## Instructions
+- Extract ALL distinct topics, chapters, modules, or units from the syllabus
+- Do not merge unrelated topics; do not invent topics not present in the syllabus
+- Infer prerequisites only from information present in the syllabus (e.g. "Chapter 2 builds on Chapter 1")
+- Subtopics should reflect actual sub-sections, not generic guesses
+- Difficulty must be exactly one of: "beginner" | "intermediate" | "advanced"
+- order_index starts at 1 and reflects the natural progression in the syllabus
 
-Syllabus:
+## Output Format
+Return ONLY a raw JSON array. No explanation, no markdown, no code fences.
+Each object must have exactly these fields:
+
+{{
+  "title": string,
+  "description": string,
+  "order_index": integer,
+  "estimated_difficulty": string,
+  "prerequisites": [string],
+  "subtopics": [string]
+}}
+
+## Syllabus
 {raw_text}"""
 
 _RETRY_PROMPT = """\

@@ -200,6 +200,8 @@ async def list_syllabus_topics(
             description=topic.description,
             order_index=topic.order_index,
             estimated_difficulty=topic.estimated_difficulty,
+            prerequisites=topic.prerequisites,
+            subtopics=topic.subtopics,
             status=topic.status,
             content_count=count,
         )
